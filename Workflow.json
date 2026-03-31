@@ -1,0 +1,638 @@
+{
+  "name": "Apollo POC Finder",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1C-cmfm3UJwAmajYuGDQUeVu-dLcRInUSn9bHwOD_tS4",
+          "mode": "list",
+          "cachedResultName": "DOHA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1C-cmfm3UJwAmajYuGDQUeVu-dLcRInUSn9bHwOD_tS4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 447386570,
+          "mode": "list",
+          "cachedResultName": "Linkedin",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1C-cmfm3UJwAmajYuGDQUeVu-dLcRInUSn9bHwOD_tS4/edit#gid=447386570"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Linkedin"
+          ],
+          "schema": [
+            {
+              "id": "Linkedin",
+              "displayName": "Linkedin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "linkedin",
+              "displayName": "linkedin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "2152824a-bff4-440b-bc3f-9272cdf69949",
+      "name": "Save to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2288,
+        256
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Yj8mf8U3vJOh1N7T",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        160
+      ],
+      "id": "222f6df6-312b-43aa-a95c-b05e065cef4d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = [];\n\nfor (const item of items) {\n\n  const person = item.json.matches?.[0] || item.json;\n\n  output.push({\n    json: {\n      first_name: person.first_name || \"\",\n      last_name: person.last_name || \"\",\n      role: person.title || \"\",\n      email: person.email || \"\",\n      phone: person.organization?.primary_phone?.sanitized_number || \"\",\n      linkedin: person.linkedin_url || \"\"\n    }\n  });\n\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        256
+      ],
+      "id": "5fc1545a-be94-4c3a-953b-01e30f42d756",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1C-cmfm3UJwAmajYuGDQUeVu-dLcRInUSn9bHwOD_tS4",
+          "mode": "list",
+          "cachedResultName": "DOHA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1C-cmfm3UJwAmajYuGDQUeVu-dLcRInUSn9bHwOD_tS4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 447386570,
+          "mode": "list",
+          "cachedResultName": "Linkedin",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1C-cmfm3UJwAmajYuGDQUeVu-dLcRInUSn9bHwOD_tS4/edit#gid=447386570"
+        },
+        "options": {}
+      },
+      "id": "16367ef0-1eee-427b-8d60-54d9f61c881b",
+      "name": "Read LinkedIn URLs1",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        288,
+        160
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Yj8mf8U3vJOh1N7T",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "people",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        848,
+        400
+      ],
+      "id": "309f4f2b-6a68-41bc-bd3f-aab887ecb686",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "72e941f4-4e12-488e-a22f-be682b8f9b0f",
+              "name": "first_name",
+              "value": "={{ $json.first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "38068a6e-434e-462f-ab25-c6c8f66088af",
+              "name": "last_name_obfuscated",
+              "value": "={{ $json.last_name_obfuscated }}",
+              "type": "string"
+            },
+            {
+              "id": "acacc37e-31a0-4f26-83f6-2cc94e6ffc05",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "3b83bf2f-ff4f-4de2-a5f0-5524752a8689",
+              "name": "has_email",
+              "value": "={{ $json.has_email }}",
+              "type": "boolean"
+            },
+            {
+              "id": "59f98d65-6443-4eef-951e-d4c05f4b793c",
+              "name": "has_direct_phone",
+              "value": "={{ $json.has_direct_phone }}",
+              "type": "string"
+            },
+            {
+              "id": "0f11757f-9b86-4f43-a253-0ff75387afe4",
+              "name": "organization.has_phone",
+              "value": "={{ $json.organization.has_phone }}",
+              "type": "boolean"
+            },
+            {
+              "id": "813fe89c-9b0f-4c23-ae89-ad52d45606b8",
+              "name": "=person_id",
+              "value": "={{$json.id}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1056,
+        400
+      ],
+      "id": "f57c498b-a712-4078-8a37-6056be9436bb",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "cond-1",
+              "leftValue": "={{$json.has_email}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "fd73bd72-f58a-47d1-88c6-a3735a5b05f6",
+              "leftValue": "={{ $json.organization.has_phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "faf63205-9190-4b13-bb93-aa355443f5d2",
+              "leftValue": "={{ $json.has_direct_phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "0161f433-c2c2-4fb8-b2e8-f4c18f5f8b12",
+      "name": "Handle Valid?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/api/v1/people/bulk_match",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "kzTgUsJnyZkEsVDh2uhvkg"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"details\": [\n    {\n      \"id\": \"{{$json.person_id}}\",\n      \"reveal_personal_emails\": true\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1584,
+        256
+      ],
+      "id": "c038a6fd-4801-49c2-8fe6-7132bf6ca3f2",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/v1/organizations/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "kzTgUsJnyZkEsVDh2uhvkg"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n \"q_organization_domains_list\": [\"{{$json.domain}}\"]\n}",
+        "options": {}
+      },
+      "id": "d941b042-fe64-4ea9-bb98-d848d51780dd",
+      "name": "Apollo Org Enrichment (Get Domain)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        832,
+        -320
+      ],
+      "notesInFlow": true,
+      "notes": "Finds company domain using LinkedIn URL"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/v1/mixed_people/api_search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Cache-Control",
+              "value": "no-cache"
+            },
+            {
+              "name": "x-api-key",
+              "value": "kzTgUsJnyZkEsVDh2uhvkg"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"organization_ids\": [\"{{$json.organizations[0].id}}\"],\n  \"person_titles\": [\n    \"marketing\",\n    \"brand\",\n    \"growth\",\n    \"digital marketing\",\n    \"performance marketing\",\n    \"social media\",\n    \"content marketing\",\n    \"seo\",\n    \"marketing manager\",\n    \"cmo\"\n  ],\n  \"page\": 1\n}",
+        "options": {}
+      },
+      "id": "5e99742e-d6ea-4ed5-8fef-5eb6bfe3545f",
+      "name": "Apollo People Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        1088,
+        -96
+      ],
+      "notesInFlow": true,
+      "notes": "Searches for People at the domain"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $json.domain || $json.Linkedin;\n\nlet domain = input;\n\nif (input.includes(\"linkedin.com\")) {\n  domain = input.split(\"/\").pop();\n}\n\nreturn [{ domain }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        16
+      ],
+      "id": "56809d8b-2845-44a1-b963-a32eb9e02dab",
+      "name": "Code in JavaScript1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read LinkedIn URLs1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read LinkedIn URLs1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Handle Valid?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Valid?1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apollo Org Enrichment (Get Domain)": {
+      "main": [
+        [
+          {
+            "node": "Apollo People Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Apollo Org Enrichment (Get Domain)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apollo People Search": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "45602c26-f84e-4af8-b324-5cfa0b453d1d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d23dc0c5b6704b9ff264350590f5401c01f130a1b49e3ca0da70b72b3a8dc25c"
+  },
+  "id": "cKi19WlZ3gSkIchd",
+  "tags": [
+    {
+      "updatedAt": "2026-03-25T09:17:14.043Z",
+      "createdAt": "2026-03-25T09:17:14.043Z",
+      "id": "618Of5pNWeac1SME",
+      "name": "LinkedIn"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.757Z",
+      "createdAt": "2026-03-25T09:35:52.757Z",
+      "id": "8TaLzDSo7EG9xePo",
+      "name": "1000-scale"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.649Z",
+      "createdAt": "2026-03-25T09:35:52.649Z",
+      "id": "BPypcX5y42Df5WAE",
+      "name": "fuzzy-match"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.696Z",
+      "createdAt": "2026-03-25T09:35:52.696Z",
+      "id": "H7OjeAKcqJzaEx0y",
+      "name": "batch-update"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.525Z",
+      "createdAt": "2026-03-25T09:35:52.525Z",
+      "id": "JfJrZk9bwOMWV9sE",
+      "name": "2000-names"
+    },
+    {
+      "updatedAt": "2026-03-25T09:13:39.075Z",
+      "createdAt": "2026-03-25T09:13:39.075Z",
+      "id": "QnIDq33xLBwGBFxz",
+      "name": "POC Finder"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.566Z",
+      "createdAt": "2026-03-25T09:35:52.566Z",
+      "id": "Wc8KbbX9le1LNJsb",
+      "name": "smart-match-v3"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.728Z",
+      "createdAt": "2026-03-25T09:35:52.728Z",
+      "id": "aF2i154A0jtpQhU1",
+      "name": "smart-match-v5"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.419Z",
+      "createdAt": "2026-03-25T09:35:52.419Z",
+      "id": "cdVZpkYtuHWraYNA",
+      "name": "normalized-match"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.452Z",
+      "createdAt": "2026-03-25T09:35:52.452Z",
+      "id": "flqJn5VbGTC1EsXu",
+      "name": "cross-check"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.500Z",
+      "createdAt": "2026-03-25T09:35:52.500Z",
+      "id": "lqzg7meDn38XaMdF",
+      "name": "any-format"
+    },
+    {
+      "updatedAt": "2026-03-25T09:13:39.133Z",
+      "createdAt": "2026-03-25T09:13:39.133Z",
+      "id": "oNwnRR3x6o2Ehr9O",
+      "name": "AI Agent"
+    },
+    {
+      "updatedAt": "2026-03-25T09:13:39.106Z",
+      "createdAt": "2026-03-25T09:13:39.106Z",
+      "id": "q9ORYBvkM9gPve2H",
+      "name": "Apollo"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.476Z",
+      "createdAt": "2026-03-25T09:35:52.476Z",
+      "id": "r4jgync0UxRuGWzY",
+      "name": "google-sheets"
+    },
+    {
+      "updatedAt": "2026-03-25T09:35:52.609Z",
+      "createdAt": "2026-03-25T09:35:52.609Z",
+      "id": "w8JsltJypSP9ge4L",
+      "name": "smart-match-v4"
+    }
+  ]
+}
